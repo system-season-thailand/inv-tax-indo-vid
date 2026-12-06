@@ -113,17 +113,18 @@ function openPdfDownloadBox() {
 
         let pdfName = '';
 
-        // Get the span text inside the invoice_company_guest_name_div_class
-        const spanText = document.querySelector('.invoice_company_guest_name_div_class span')?.innerText || 'VID TRAVEL';
+        // Get the guest/company value, excluding the "GUEST BY:" label.
+        const guestName = document.querySelector('.invoice_company_guest_value_span_class')?.innerText.trim() || 'VID TRAVEL';
+        const revisionNumber = document.getElementById('current_used_rev_number_p_id').innerText.trim();
 
 
         // Check if rev number exists
-        if (document.getElementById('current_used_rev_number_p_id').innerText !== '') {
+        if (revisionNumber !== '') {
             // Build PDF name with rev number
-            pdfName = `Inv Tax ${spanText}${document.getElementById('current_used_rev_number_p_id').innerText} Indonesia For Inv ${allInvNumber}`;
+            pdfName = `Inv Tax ${guestName}${revisionNumber} Indonesia For Inv ${allInvNumber}`;
         } else {
             // Build PDF name without rev number
-            pdfName = `Inv Tax ${spanText} Indonesia For Inv ${allInvNumber}`;
+            pdfName = `Inv Tax ${guestName} Indonesia For Inv ${allInvNumber}`;
         }
 
 
